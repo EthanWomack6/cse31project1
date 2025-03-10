@@ -103,6 +103,7 @@ void searchPuzzle(char** arr, char* word) {
     // Your implementation here..
     
     printf("puzzle is being searched!:\n"); //test
+    //changes first letter to uppercase
     changeToUpper(word, 0);
     for (int i = 0; i < bSize; i++) {
         for (int j = 0; j < bSize; j++) {
@@ -338,9 +339,6 @@ char changeToUpper(char* word, int i){
     return *word;
 }
 
-
-
-
 void determinePaths(char** arr, char* word, int i, int j, int* count){
         // if multiple paths are present, this will call and check each path
         //ie: given index i,j, check each adjacent index for the next letter, and call checkSurrounding for each path
@@ -439,3 +437,14 @@ void determinePaths(char** arr, char* word, int i, int j, int* count){
 
 }
 
+
+
+
+//working on combining the numbers in path indices
+char *combinechar(char* word, char* word2) {
+    char combo = malloc(strlen(word) + strlen(word2) + 1);
+    char *ptr = combo;
+    
+   
+    return word;
+}
