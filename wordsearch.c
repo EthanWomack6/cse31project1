@@ -5,11 +5,13 @@
 // Declarations of the two functions you will implement
 // Feel free to declare any helper functions or global variables
 void printPuzzle(char** arr);
+char changeToUpper(char* word, int i);
 void searchPuzzle(char** arr, char* word);
-void checkSurrounding(char** arr, char* word, int i, int j, int count);
+void checkSurrounding(char** arr, char* word, int i, int j, int* count);
 int bSize;
-int wordfound = 0;
 int count = 0;
+int wordfound = 0;
+int printcount = 0; //change to 1 when the print happens the first time, when its 1 it prints out the finished puzzle
 
 // Main function, DO NOT MODIFY 	
 int main(int argc, char **argv) {
@@ -71,17 +73,20 @@ void printPuzzle(char** arr) {
         printf("\n");
     }
 
-    if (wordfound == 0) {
-        printf("The word was not found in the puzzle.\n");
-    } else {
-        printf("The word was found in the puzzle.\n");
-    }
 
-    for (int i = 0; i < bSize; i++) {
-        for (int j = 0; j< bSize; i++){
-            //if a found letter indice is at the current indice, print the number that the letter that letter is in the word
-        }
-    }
+
+    //if word is found, this prints
+    //if (wordfound == 0) {
+    //    printf("The word was not found in the puzzle.\n");
+    //} else {
+    //    printf("The word was found in the puzzle.\n");
+    //}
+
+    //for (int i = 0; i < bSize; i++) {
+    //    for (int j = 0; j< bSize; i++){
+    //        //if a found letter indice is at the current indice, print the number that the letter that letter is in the word
+    //    }
+    //}
 
     //some weird way to print each letter as a zero, but if the indice matches where the word is then print the number the indice is at
     
@@ -95,10 +100,12 @@ void searchPuzzle(char** arr, char* word) {
     // different message as shown in the sample runs.
     // Your implementation here...
 
+    printf("puzzle is being searched!:\n"); //test
+    changeToUpper(word, 0);
     for (int i = 0; i < bSize; i++) {
         for (int j = 0; j < bSize; j++) {
-            if (arr[i][j] == word[0]) {  // fix to pointer notation
-                checkSurrounding(arr, word, i, j, count);
+            if (arr[i][j] == word[0] && wordfound ==0) {  // fix to pointer notation
+                checkSurrounding(arr, word, i, j, &count);
             }
         }
     }
@@ -107,7 +114,7 @@ void searchPuzzle(char** arr, char* word) {
 }
 
 
-void checkSurrounding(char** arr, char* word, int i, int j, int count) {
+void checkSurrounding(char** arr, char* word, int i, int j, int* count) {
     //check if the next letter is within the surrounding indices
     //if it is, uptick count and recursively call (save indice of current letter)
     //if not, end and move to next letter
@@ -116,50 +123,84 @@ void checkSurrounding(char** arr, char* word, int i, int j, int count) {
     //               a   (b)   c 
     //               d    e    f
     //               g    t    i, on b, check if e is within the surrounding indices, then uptick a count variable
-
-
+    (*count)+=1;
+    changeToUpper(word, *count);
+    printf("\nchecking surrounding letters\n");
+    printf("count is %d\n", *count);
+    printf("word is %s\n", word);
+    printf("current letter is %c\n", *(*(arr+i)+j));
+    printf("length of word is %lu\n", strlen(word));
+    if (*count == strlen(word)) {
+        wordfound = 1;
+        printf("The word was found in the puzzle.\n");
+        return;
+         
+     }
     
 
-    if (count == strlen(word)) {
-        wordfound = 1;
-        return;
-    }
-
-     //first row
-     if(*(*(arr+i)+j)== word[count]) {   
-        count+=1;
+     //first row 
+     //top left
+     if(i-1 >= 0 && j-1 >= 0 && *(*(arr+i-1)+j-1)== word[*count]) {   
+        
+        printf("count is %d\n", *count);
+        printf("printed letter %c\n", *(*(arr+i-1)+j-1));
         checkSurrounding(arr, word, i-1, j-1, count);
 
     }
-    else if (*(*(arr+i)+j) == word[count]) {
-        count+=1;
+    //top center
+    else if (j-1 >= 0 && *(*(arr+i)+j-1) == word[*count]) {
+        
+        printf("count is %d\n", *count);
+        printf("printed letter %c\n", *(*(arr+i)+j));
         checkSurrounding(arr, word, i, j-1, count);
     }
-    else if (*(*(arr+i)+j) == word[count]) {
-        count+=1;  
+    //top right
+    else if (i+1 < bSize && j-1 >= 0 && *(*(arr+i+1)+j-1) == word[*count]) {
+          
+        printf("count is %d\n", *count);
+        printf("printed letter %c\n", *(*(arr+i+1)+j-1));
         checkSurrounding(arr, word, i+1, j-1, count);
     }
     //second row
-    else if (*(*(arr+i)+j) == word[count]) {
-        count+=1;
+    //middle left
+    else if (i-1 >= 0 && *(*(arr+i-1)+j) == word[*count]) {
+
+        printf("count is %d\n", *count);
+        printf("printed letter %c\n", *(*(arr+i-1)+j));
         checkSurrounding(arr, word, i-1, j, count);
     }
-    else if (*(*(arr+i)+j) == word[count]) {
-        count+=1;
+    //middle right
+    else if (i+1 < bSize && *(*(arr+i+1)+j) == word[*count]) {
+        
+        printf("count is %d\n", *count);
+        printf("printed letter %c\n", *(*(arr+i+1)+j));
         checkSurrounding(arr, word, i+1, j, count);
     }
     //third row
-    else if (*(*(arr+i)+j) == word[count]) {
-        count+=1;
+    //bottom left
+    else if (i-1 >= 0 && *(*(arr+i-1)+j+1) == word[*count]) {
+        
+        printf("count is %d\n", *count);
+        printf("printed letter %c\n", *(*(arr+i-1)+j+1));
+        checkSurrounding(arr, word, i-1, j+1, count);
+    }
+    //bottom center
+    else if (j+1 < bSize && *(*(arr+i)+j+1) == word[*count]) {
+        
+        printf("count is %d\n", *count);
+        printf("printed letter %c\n", *(*(arr+i)+j+1));
         checkSurrounding(arr, word, i, j+1, count);
     }
-    else if (*(*(arr+i)+j) == word[count]) {
-        count+=1;
+    //bottom right
+    else if (i+1 < bSize && j+1 < bSize && *(*(arr+i+1)+j+1) == word[*count]) {
+       
+        printf("count is %d\n", *count);
+        printf("printed letter %c\n", *(*(arr+i+1)+j+1));
         checkSurrounding(arr, word, i+1, j+1, count);
     }
-    else if (*(*(arr+i)+j) == word[count]) {
-        count+=1;
-        checkSurrounding(arr, word, i+1, j+1, count);
+
+    else{
+        return;
     }
 
 
@@ -180,3 +221,89 @@ void checkSurrounding(char** arr, char* word, int i, int j, int count) {
 
 
 }
+
+char changeToUpper(char* word, int i){
+
+    if (word[i] == 'a'){
+        word[i] = 'A';
+    }
+    else if(word[i] == 'b'){
+        word[i] = 'B';
+    }
+    else if(word[i] == 'c'){
+        word[i] = 'C';
+    }
+    else if(word[i] == 'd'){
+        word[i] = 'D';
+    }
+    else if(word[i] == 'e'){
+        word[i] = 'E';
+    }
+    else if(word[i] == 'f'){
+        word[i] = 'F';
+    }
+    else if(word[i] == 'g'){
+        word[i] = 'G';
+    }
+    else if(word[i] == 'h'){
+        word[i] = 'H';
+    }
+    else if(word[i] == 'i'){
+        word[i] = 'I';
+    }
+    else if(word[i] == 'j'){
+        word[i] = 'J';
+    }
+    else if(word[i] == 'k'){
+        word[i] = 'K';
+    }
+    else if(word[i] == 'l'){
+        word[i] = 'L';
+    }
+    else if(word[i] == 'm'){
+        word[i] = 'M';
+    }
+    else if(word[i] == 'n'){
+        word[i] = 'N';
+    }
+    else if(word[i] == 'o'){
+        word[i] = 'O';
+    }
+    else if(word[i] == 'p'){
+        word[i] = 'P';
+    }
+    else if(word[i] == 'q'){
+        word[i] = 'Q';
+    }
+    else if(word[i] == 'r'){
+        word[i] = 'R';
+    }
+    else if(word[i] == 's'){
+        word[i] = 'S';
+    }
+    else if(word[i] == 't'){
+        word[i] = 'T';
+    }
+    else if(word[i] == 'u'){
+        word[i] = 'U';
+    }
+    else if(word[i] == 'v'){
+        word[i] = 'V';
+    }
+    else if(word[i] == 'w'){
+        word[i] = 'W';
+    }
+    else if(word[i] == 'x'){
+        word[i] = 'X';
+    }
+    else if(word[i] == 'y'){
+        word[i] = 'Y';
+    }
+    else if(word[i] == 'z'){
+        word[i] = 'Z';
+    }
+
+    return *word;
+}
+
+
