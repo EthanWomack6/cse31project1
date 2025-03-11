@@ -105,6 +105,7 @@ void searchPuzzle(char** arr, char* word) {
     printf("puzzle is being searched!:\n"); //test
     //changes first letter to uppercase
     changeToUpper(word, 0);
+    //char *array = malloc(strlen(word) * sizeof(char));
     for (int i = 0; i < bSize; i++) {
         for (int j = 0; j < bSize; j++) {
             if (arr[i][j] == word[0] && wordfound ==0) {  // fix to pointer notation
@@ -255,7 +256,7 @@ void checkSurrounding(char** arr, char* word, int i, int j, int* count) {
     //  4   A O A B A    A  O  A B A       maybe a way to check every single path one time
 }
 
-char changeToUpper(char* word, int i){
+char changeToUpper(char* word, int i){   //for the love of god i need to change this to like the normal pointer arithmatic version of this :sob:
 
     if (word[i] == 'a'){
         word[i] = 'A';
@@ -442,8 +443,8 @@ void determinePaths(char** arr, char* word, int i, int j, int* count){
 
 //working on combining the numbers in path indices
 char *combinechar(char* word, char* word2) {
-    char combo = malloc(strlen(word) + strlen(word2) + 1);
-    char *ptr = combo;
+    //char combo = malloc(strlen(word) + strlen(word2) + 1);
+    //char *ptr = combo;
     
    
     return word;
