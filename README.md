@@ -9,8 +9,8 @@ Finished:
 
 
 Working on: 
-1. saving the paths into an array
-    - not sure how to initalize the array (where to malloc)
+1. saving the paths and count into an array
+  - array malloced in search function, passed next functions: save indices and counts to arrays
 
 2. printing out the array (not terrible)
     - double for loop with if statement that prints checks ij location, prints the combined numbers in the slot
