@@ -10,9 +10,11 @@ void searchPuzzle(char** arr, char* word);
 void determinePaths(char** arr, char* word, int i, int j, int* count);
 void checkSurrounding(char** arr, char* word, int i, int j, int* count);
 int bSize;
+int **locationArr;
 int count = 0;
 int wordfound = 0;
 int printcount = 0; //change to 1 when the print happens the first time, when its 1 it prints out the finished puzzle
+
 
 
 // Main function, DO NOT MODIFY 	
@@ -101,6 +103,30 @@ void searchPuzzle(char** arr, char* word) {
     // as shown in the sample runs. If not found, it will print a 
     // different message as shown in the sample runs.
     // Your implementation here..
+
+
+    //this bit allocates an array to save the location of stuff
+    int wordsize = 0;
+    wordsize+=strlen(word);
+
+    locationArr = (int**)malloc(wordsize * sizeof(int*)); //saves location of word
+	int i, j;
+	for (i = 0; i < wordsize; i++) {
+		*(locationArr+i) = (int*)malloc(3 * sizeof(int));
+		for (j = 0; j < wordsize; j++) {
+			*(*(locationArr+i)+j) = 0;
+		}
+	}
+
+    for (int i = 0; i<wordsize; i++){
+        for (int j = 0; j<3; j++){
+            printf("%d", *(*(locationArr+i)+j));
+        }
+        printf("\n");
+    }
+
+
+
     
     printf("puzzle is being searched!:\n"); //test
     //changes first letter to uppercase
@@ -109,6 +135,7 @@ void searchPuzzle(char** arr, char* word) {
     for (int i = 0; i < bSize; i++) {
         for (int j = 0; j < bSize; j++) {
             if (arr[i][j] == word[0] && wordfound ==0) {  // fix to pointer notation
+                
                 determinePaths(arr, word, i, j, &count); //comment/uncomment to test
                 //checkSurrounding(arr, word, i, j, &count);
             }
