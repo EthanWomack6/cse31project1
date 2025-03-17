@@ -457,10 +457,27 @@ void determinePaths(char** arr, char* word, int i, int j, int* count){
 
 
 //working on combining the numbers in path indices
-char *combinechar(char* word, char* word2) {
-    //char combo = malloc(strlen(word) + strlen(word2) + 1);
-    //char *ptr = combo;
-    
-   
-    return word;
+void combinearrayindices(int** locationArr, int wordsize, int count){
+    //if two indices are the same, turn them into a char/add them
+    //1+1 = 12
+
+    for(int i = 0; i < wordsize; i++) { //for each row in wordsize
+        for(int j = 0; j < 1; j++) { //for each column space
+            for(int k = 0; k<wordsize; k++){ //for each row in the full word
+                if ( *(*(locationArr+i)+0)== locationArr[k][0] && *(*(locationArr+i)+1) == locationArr[k][1]          ){
+                        int digit1 = locationArr[k][2];
+                        int digit2 = locationArr[i][2];
+
+                        char cdigit1 = digit1+'0';
+                        char cdigit2 = digit2+'0';
+
+
+                        
+                }
+                
+            }
+        }
+    }
+
+
 }

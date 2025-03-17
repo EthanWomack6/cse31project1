@@ -82,22 +82,29 @@ void printPuzzle(char** arr) {
 
     }
     else{
-        printf("%d wordsize", wordsize);
+
+        //outputs an array of all zeroes except in the case that a letter is there, then it outputs the count of the letter
+        int printcount = 0;
         int found = 0;
-        printf("%d count", count);
         printf("Printing the search path:\n");
         for(int i = 0; i < bSize; i++) {
             for(int j = 0; j < bSize; j++) {
                 found = 0;
+                printcount = 0;
                 for(int k = 0; k<wordsize+1; k++){
                     if(i == locationArr[k][0] && j == locationArr[k][1]){
-                        printf("%d       ",locationArr[k][2]);
+                        printf("%d",locationArr[k][2]);
+                        printcount+=1;
                         found = 1;
-
                     }
                     
                 }
-                if (found == 0){
+                if(printcount>0){
+                    for(int i  = 0; i<8-printcount; i++){
+                        printf(" ");
+                    }
+                }
+                if (found == 0 && printcount==0){
                     printf("0       ");
                 }
 
@@ -158,8 +165,6 @@ void searchPuzzle(char** arr, char* word) {
      //   printf("\n");
     //}
     
-    
-    printf("puzzle is being searched!:\n"); //test
     //changes first letter to uppercase
     changeToUpper(word, 0);
     //char *array = malloc(strlen(word) * sizeof(char));
@@ -167,14 +172,6 @@ void searchPuzzle(char** arr, char* word) {
         for (int j = 0; j < bSize; j++) {
             if (*(*(arr+i)+j) == *word && wordfound ==0) {  // fix to pointer notation
                 updateLocation(locationArr, i, j, &count);
-                for (int i = 0; i<wordsize; i++){
-                    for (int j = 0; j<3; j++){
-                        printf("%d", *(*(locationArr+i)+j));
-                    }
-                    printf("\n");
-                }
-
-
                 determinePaths(arr, word, i, j, &count); //comment/uncomment to test
                 //checkSurrounding(arr, word, i, j, &count);
             }
